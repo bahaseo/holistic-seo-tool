@@ -1,0 +1,83 @@
+{
+  "_comment": "Riverside Recovery brand config. Copy this file and rename for other clients.",
+  "brand_name": "Riverside Recovery",
+
+  "colors": {
+    "primary":        "#3D5166",
+    "primary_dark":   "#2C3E4A",
+    "accent":         "#8BB8B8",
+    "accent_light":   "#A8CECE",
+    "accent_pale":    "#E8F4F4",
+    "background":     "#F7FAFA",
+    "white":          "#FFFFFF",
+    "body_text":      "#4A5D6A",
+    "card_text_dark": "#210D20",
+    "muted":          "rgba(255,255,255,0.45)"
+  },
+
+  "logo": {
+    "path":           "config/logo.jpg",
+    "width_in_image": 190,
+    "background":     "#FFFFFF",
+    "border_radius":  7,
+    "padding":        10
+  },
+
+  "output": {
+    "width":                   2408,
+    "height":                  1366,
+    "format":                  "png",
+    "quality":                 72,
+    "effort":                  6,
+    "chroma_subsampling":      "4:4:4",
+    "max_images_per_article":  2,
+    "output_dir":              "./infographic-output"
+  },
+
+  "site": {
+    "name":     "Riverside Recovery",
+    "url":      "rrtampa.com",
+    "cta":      "Help Is Available - Call Today",
+    "cta_dark": "Treatment Works - We Can Help"
+  },
+
+  "fonts": {
+    "_note": "Windows font paths. Change for Linux/Mac if needed.",
+    "serif_bold":          "C:/Windows/Fonts/georgiab.ttf",
+    "serif_regular":       "C:/Windows/Fonts/georgia.ttf",
+    "sans_bold":           "C:/Windows/Fonts/arialbd.ttf",
+    "sans_regular":        "C:/Windows/Fonts/arial.ttf",
+    "sans_condensed":      "C:/Windows/Fonts/arial.ttf",
+    "sans_condensed_bold": "C:/Windows/Fonts/arialbd.ttf"
+  },
+
+  "list_template": {
+    "left_panel_width":  308,
+    "panel_bg":          "primary",
+    "card_bg":           "white",
+    "accent_bar_color":  "accent",
+    "number_color":      "accent",
+    "title_color":       "primary",
+    "desc_color":        "body_text",
+    "max_items":         5,
+    "max_desc_chars":    100
+  },
+
+  "grid_template": {
+    "columns":           3,
+    "rows":              2,
+    "card_bg_opacity":   0.07,
+    "icon_color":        "accent",
+    "title_color":       "accent_light",
+    "desc_color":        "rgba(210,228,228,1)",
+    "max_items":         6,
+    "max_desc_chars":    120
+  },
+
+  "stat_template": {
+    "stat_color":        "accent_light",
+    "stat_size":         80,
+    "label_color":       "white",
+    "max_supporting":    4
+  }
+}

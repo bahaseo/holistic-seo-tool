@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Holistic SEO Tool</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h1>Holistic SEO Tool</h1>
+      </div>
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-tool="serp-checker">
+          <span class="nav-icon">S</span>
+          SERP Checker
+        </button>
+        <button class="nav-item" data-tool="gmb-audit">
+          <span class="nav-icon">A</span>
+          GMB Audit
+        </button>
+        <button class="nav-item" data-tool="content-brief">
+          <span class="nav-icon">RQ</span>
+          Related Queries
+        </button>
+        <button class="nav-item" data-tool="infographic">
+          <span class="nav-icon">IG</span>
+          Infographic Generator
+        </button>
+        <button class="nav-item" data-tool="content-audit">
+          <span class="nav-icon">CA</span>
+          Content Audit
+        </button>
+        <button class="nav-item" data-tool="keyword-cannibalism">
+          <span class="nav-icon">KC</span>
+          Keyword Cannibalism
+        </button>
+        <button class="nav-item" data-tool="google-analytics">
+          <span class="nav-icon">GA</span>
+          Google Analytics
+        </button>
+        <button class="nav-item" data-tool="content-freshness">
+          <span class="nav-icon">CF</span>
+          Content Freshness
+        </button>
+        <button class="nav-item" data-tool="site-audit">
+          <span class="nav-icon">SA</span>
+          Site Audit
+        </button>
+        <button class="nav-item" data-tool="sf-site-audit">
+          <span class="nav-icon">SF</span>
+          SF Site Audit
+        </button>
+        <button class="nav-item" data-tool="google-ads-audit">
+          <span class="nav-icon">AD</span>
+          Google Ads Audit
+        </button>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+      <!-- SERP Checker Panel -->
+      <div class="tool-panel active" id="panel-serp-checker">
+        <h2>SERP Checker</h2>
+        <p class="tool-desc">Check where a domain ranks across Google, Bing, and Yahoo organic results simultaneously.</p>
+        <form id="form-serp-checker" class="checker-form">
+          <div class="form-group">
+            <label for="sc-keyword">Keyword</label>
+            <input type="text" id="sc-keyword" placeholder="e.g. best project management tools" required>
+          </div>
+          <div class="form-group">
+            <label for="sc-location">Location</label>
+            <div class="location-autocomplete" id="sc-location-wrap">
+              <input type="text" id="sc-location" placeholder="e.g. Nashua, New Hampshire, United States" value="United States" autocomplete="off">
+              <input type="hidden" id="sc-location-code" value="2840">
+              <ul class="location-dropdown" id="sc-location-dropdown" role="listbox"></ul>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="sc-domain">Target Domain</label>
+            <input type="text" id="sc-domain" placeholder="e.g. example.com" required>
+          </div>
+          <button type="submit" class="btn-submit">Check Rankings</button>
+        </form>
+        <div id="results-serp-checker" class="results-area"></div>
+      </div>
+
+      <!-- GMB Audit Panel -->
+      <div class="tool-panel" id="panel-gmb-audit">
+        <h2>GMB Audit</h2>
+        <p class="tool-desc">Run a comprehensive Google Business Profile audit across multiple keywords. Analyzes top rankings, benchmarks, categories, and proximity signals.</p>
+        <form id="form-gmb-audit" class="checker-form">
+          <fieldset class="form-fieldset">
+            <legend>Client Info (optional)</legend>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="ga-client-name">Business Name</label>
+                <input type="text" id="ga-client-name" placeholder="e.g. ABC Rehab Center">
+              </div>
+              <div class="form-group">
+                <label for="ga-client-address">Business Address</label>
+                <input type="text" id="ga-client-address" placeholder="e.g. 123 Main St, Nashua, NH">
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="ga-location-name">Target Location Name</label>
+              <input type="text" id="ga-location-name" placeholder="e.g. Nashua, New Hampshire, United States" required>
+            </div>
+            <div class="form-group">
+              <label for="ga-location-code">Location Code (optional override)</label>
+              <input type="number" id="ga-location-code" placeholder="e.g. 1021916">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="ga-queries">Target Queries (one per line)</label>
+            <textarea id="ga-queries" rows="4" placeholder="drug rehab&#10;alcohol rehab&#10;rehab center" required></textarea>
+          </div>
+
+          <fieldset class="form-fieldset">
+            <legend>Advanced Settings</legend>
+            <div class="form-row form-row-thirds">
+              <div class="form-group">
+                <label for="ga-serp-depth">SERP Depth</label>
+                <input type="number" id="ga-serp-depth" value="10" min="3" max="20">
+              </div>
+              <div class="form-group">
+                <label for="ga-top-k-summary">Top K Summary</label>
+                <input type="number" id="ga-top-k-summary" value="3" min="1" max="10">
+              </div>
+              <div class="form-group">
+                <label for="ga-top-k-common">Top K Common</label>
+                <input type="number" id="ga-top-k-common" value="10" min="3" max="20">
+              </div>
+            </div>
+          </fieldset>
+
+          <button type="submit" class="btn-submit">Run GMB Audit</button>
+        </form>
+
+        <div id="gmb-audit-progress" class="audit-progress" style="display:none;">
+          <div class="progress-text">Processing queries... <span id="progress-status"></span></div>
+          <div class="progress-bar-track">
+            <div class="progress-bar-fill" id="progress-fill"></div>
+          </div>
+        </div>
+
+        <div id="results-gmb-audit" class="results-area"></div>
+      </div>
+
+      <!-- Related Queries Panel -->
+      <div class="tool-panel" id="panel-content-brief">
+        <h2>Semantically Related Queries</h2>
+        <p class="tool-desc">Discover semantically related keywords from AI Overview, Organic Results, People Also Ask, Discussions &amp; Forums, Image Pack Alt Text, Related Searches, Autocomplete, Bing SERP, and Google Trends. Results are sorted by frequency across all sources.</p>
+        <form id="form-content-brief" class="checker-form">
+          <div class="form-group">
+            <label for="cb-keyword">Target Keyword</label>
+            <input type="text" id="cb-keyword" placeholder="e.g. best crm software for small business" required>
+          </div>
+          <div class="form-group">
+            <label for="cb-location">Location</label>
+            <input type="text" id="cb-location" placeholder="e.g. United States" value="United States">
+          </div>
+          <button type="submit" class="btn-submit">Find Related Queries</button>
+        </form>
+
+        <div id="content-brief-progress" class="audit-progress" style="display:none;">
+          <div class="progress-text">Gathering data from multiple sources... <span id="cb-progress-status"></span></div>
+          <div class="progress-bar-track">
+            <div class="progress-bar-fill" id="cb-progress-fill"></div>
+          </div>
+          <div class="progress-sources" id="cb-progress-sources"></div>
+        </div>
+
+        <div id="results-content-brief" class="results-area"></div>
+      </div>
+
+      <!-- Infographic Generator Panel -->
+      <div class="tool-panel" id="panel-infographic">
+        <h2>Infographic Generator</h2>
+        <p class="tool-desc">Generate branded infographic images from any article URL. Extracts the best sections and renders them as shareable images.</p>
+
+        <!-- Brand Settings (collapsible) -->
+        <details class="ig-brand-settings" id="ig-brand-details">
+          <summary class="ig-brand-summary">
+            <span class="ig-brand-summary-icon">&#9654;</span>
+            Brand Settings
+            <span class="ig-brand-badge" id="ig-brand-badge">Riverside Recovery (default)</span>
+          </summary>
+          <div class="ig-brand-body">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="ig-brand-name">Brand Name</label>
+                <input type="text" id="ig-brand-name" placeholder="e.g. Acme Recovery Center">
+              </div>
+              <div class="form-group">
+                <label for="ig-brand-url">Website URL</label>
+                <input type="text" id="ig-brand-url" placeholder="e.g. acmerecovery.com">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="ig-brand-primary">Primary Color</label>
+                <div class="ig-color-row">
+                  <input type="color" id="ig-brand-primary-picker" value="#3D5166" class="ig-color-picker">
+                  <input type="text" id="ig-brand-primary" value="#3D5166" class="ig-color-hex" placeholder="#3D5166" maxlength="7">
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="ig-brand-accent">Accent Color</label>
+                <div class="ig-color-row">
+                  <input type="color" id="ig-brand-accent-picker" value="#8BB8B8" class="ig-color-picker">
+                  <input type="text" id="ig-brand-accent" value="#8BB8B8" class="ig-color-hex" placeholder="#8BB8B8" maxlength="7">
+                </div>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="ig-brand-cta">CTA Button Text <span class="ig-optional">(optional)</span></label>
+                <input type="text" id="ig-brand-cta" placeholder="e.g. Call Us Today" maxlength="40">
+              </div>
+              <div class="form-group">
+                <label for="ig-brand-logo">Logo Image <span class="ig-optional">(optional — JPG/PNG)</span></label>
+                <input type="file" id="ig-brand-logo" accept="image/jpeg,image/png,image/jpg" class="ig-file-input">
+              </div>
+            </div>
+            <div class="ig-brand-actions">
+              <button type="button" class="ig-brand-apply-btn" id="ig-brand-apply">Apply Brand</button>
+              <button type="button" class="ig-brand-reset-btn" id="ig-brand-reset">Reset to Default</button>
+              <span class="ig-brand-status" id="ig-brand-status"></span>
+            </div>
+          </div>
+        </details>
+
+        <div class="ig-tabs">
+          <button class="ig-tab active" data-tab="url">From URL</button>
+          <button class="ig-tab" data-tab="text">Paste Text</button>
+        </div>
+
+        <!-- URL mode -->
+        <form id="form-infographic-url" class="checker-form ig-tab-panel active" data-tabpanel="url">
+          <div class="form-group">
+            <label for="ig-url">Article URL</label>
+            <input type="url" id="ig-url" placeholder="https://example.com/article" required>
+          </div>
+          <div class="form-group">
+            <label for="ig-max">Number of Infographics</label>
+            <select id="ig-max">
+              <option value="1">1 image</option>
+              <option value="2" selected>2 images</option>
+              <option value="3">3 images</option>
+            </select>
+          </div>
+          <button type="submit" class="btn-submit">Generate Infographics</button>
+        </form>
+
+        <!-- Text paste mode -->
+        <form id="form-infographic-text" class="checker-form ig-tab-panel" data-tabpanel="text">
+          <div class="form-group">
+            <label for="ig-text">Paste Article Text</label>
+            <textarea id="ig-text" rows="10" placeholder="Paste the article text here. First line = title. Use headings without punctuation, bullet points with - or •"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="ig-max-text">Number of Infographics</label>
+            <select id="ig-max-text">
+              <option value="1">1 image</option>
+              <option value="2" selected>2 images</option>
+              <option value="3">3 images</option>
+            </select>
+          </div>
+          <button type="submit" class="btn-submit">Generate Infographics</button>
+        </form>
+
+        <div id="ig-progress" class="audit-progress" style="display:none;">
+          <div class="progress-text">Generating infographics... this may take 10–20 seconds</div>
+          <div class="progress-bar-track">
+            <div class="progress-bar-fill ig-progress-anim"></div>
+          </div>
+        </div>
+
+        <div id="results-infographic" class="results-area"></div>
+      </div>
+
+      <!-- Content Audit Panel -->
+      <div class="tool-panel" id="panel-content-audit">
+        <h2>Content Audit</h2>
+        <p class="tool-desc">Upload a Screaming Frog CSV export and provide your sitemap URL. The tool will classify each URL as a blog post (via sitemap) and recommend an action: KEEP, DELETE, REDIRECT, or UPGRADE.</p>
+
+        <form id="form-content-audit" class="checker-form">
+          <div class="form-group">
+            <label for="ca-sitemap">Sitemap XML URL</label>
+            <input type="url" id="ca-sitemap" placeholder="https://example.com/sitemap.xml" required>
+            <span class="form-hint">Used to identify blog posts (e.g. posts-sitemap.xml in a sitemap index)</span>
+          </div>
+          <div class="form-group">
+            <label for="ca-csv">Screaming Frog CSV</label>
+            <div class="ca-file-drop" id="ca-file-drop">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <p>Drop CSV file here or <label for="ca-csv" class="ca-browse-link">browse</label></p>
+              <p class="ca-file-name" id="ca-file-name">No file selected</p>
+            </div>
+            <input type="file" id="ca-csv" accept=".csv" style="display:none;" required>
+          </div>
+          <button type="submit" class="btn-submit">Run Content Audit</button>
+        </form>
+
+        <div id="ca-progress" class="audit-progress" style="display:none;">
+          <div class="progress-text">Fetching sitemap and analysing pages…</div>
+          <div class="progress-bar-track">
+            <div class="progress-bar-fill ca-progress-anim"></div>
+          </div>
+        </div>
+
+        <div id="results-content-audit" class="results-area"></div>
+      </div>
+      <!-- Keyword Cannibalism Panel -->
+      <div class="tool-panel" id="panel-keyword-cannibalism">
+        <h2>Keyword Cannibalism Checker</h2>
+        <p class="tool-desc">Connect Google Search Console to find queries where multiple URLs compete for the same keyword. Requires GSC access.</p>
+
+        <!-- Step 1: Auth -->
+        <div class="kc-step" id="kc-step-auth">
+          <div class="kc-auth-box">
+            <p class="kc-auth-desc">Sign in with your Google account that has access to Search Console properties.</p>
+            <button class="btn-submit" id="kc-btn-signin">Sign in with Google</button>
+            <div class="kc-auth-status" id="kc-auth-status"></div>
+          </div>
+        </div>
+
+        <!-- Step 2: Property + Date Range selection -->
+        <div class="kc-step" id="kc-step-config" style="display:none;">
+          <div class="kc-connected-bar" id="kc-connected-bar">
+            <span class="kc-connected-dot"></span>
+            <span>Connected</span>
+            <button class="kc-signout-btn" id="kc-btn-signout">Sign out</button>
+          </div>
+          <form id="form-keyword-cannibalism" class="checker-form">
+            <div class="form-group">
+              <label for="kc-property">Search Console Property</label>
+              <select id="kc-property" required>
+                <option value="">Loading properties…</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="kc-date-range">Date Range</label>
+              <select id="kc-date-range">
+                <option value="3m">Last 3 months</option>
+                <option value="6m" selected>Last 6 months</option>
+                <option value="12m">Last 12 months</option>
+              </select>
+            </div>
+            <button type="submit" class="btn-submit">Run Cannibalism Check</button>
+          </form>
+        </div>
+
+        <div id="kc-progress" class="audit-progress" style="display:none;">
+          <div class="progress-text">Fetching Search Console data… <span id="kc-progress-status"></span></div>
+          <div class="progress-bar-track">
+            <div class="progress-bar-fill kc-progress-anim"></div>
+          </div>
+        </div>
+
+        <div id="results-keyword-cannibalism" class="results-area"></div>
+      </div>
+
+      <!-- Google Analytics Panel -->
+      <div class="tool-panel" id="panel-google-analytics">
+        <h2>Google Analytics</h2>
+        <p class="tool-desc">Connect your Google Analytics 4 property to view traffic metrics, channel breakdowns, referrals, geographic data, and AI traffic tracking.</p>
+
+        <!-- Step 1: Auth -->
+        <div class="ga4-step" id="ga4-step-auth">
+          <div class="kc-auth-box">
+            <p class="kc-auth-desc">Sign in with your Google account that has access to Google Analytics properties.</p>
+            <button class="btn-submit" id="ga4-btn-signin">Sign in with Google</button>
+            <div class="kc-auth-status" id="ga4-auth-status"></div>
+          </div>
+        </div>
+
+        <!-- Step 2: Property + Date Range + Compare -->
+        <div class="ga4-step" id="ga4-step-config" style="display:none;">
+          <div class="kc-connected-bar" id="ga4-connected-bar">
+            <span class="kc-connected-dot"></span>
+            <span>Connected to Google Analytics</span>
+            <button class="kc-signout-btn" id="ga4-btn-signout">Sign out</button>
+          </div>
+          <form id="form-google-analytics" class="checker-form">
+            <div class="form-group">
+              <label for="ga4-property">Analytics Property</label>
+              <select id="ga4-property" required>
+                <option value="">Loading properties...</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="ga4-date-range">Date Range</label>
+                <select id="ga4-date-range">
+                  <option value="30d" selected>Last 30 days</option>
+                  <option value="90d">Last 90 days</option>
+                  <option value="6m">Last 6 months</option>
+                  <option value="12m">Last 12 months</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="ga4-compare">Compare with Previous Period</label>
+                <label class="ga4-toggle-wrap">
+                  <input type="checkbox" id="ga4-compare">
+                  <span class="ga4-toggle-slider"></span>
+                  <span class="ga4-toggle-label" id="ga4-compare-label">Off</span>
+                </label>
+              </div>
+            </div>
+            <button type="submit" class="btn-submit">Load Analytics</button>
+          </form>
+        </div>
+
+        <div id="ga4-progress" class="audit-progress" style="display:none;">
+          <div class="progress-text">Fetching analytics data... <span id="ga4-progress-status"></span></div>
+          <div class="progress-bar-track">
+            <div class="progress-bar-fill ga4-progress-anim"></div>
+          </div>
+        </div>
+
+        <div id="results-google-analytics" class="results-area"></div>
+      </div>
+
+      <!-- Content Freshness Panel -->
+      <div class="tool-panel" id="panel-content-freshness">
+        <h2>Content Freshness Checker</h2>
+        <p class="tool-desc">Upload a Screaming Frog + GA4 + GSC CSV export to identify pages that need updating. Calculates freshness, traffic, authority, and opportunity weights to produce a prioritized action list.</p>
+
+        <form id="form-content-freshness" class="checker-form">
+          <div class="form-group">
+            <label for="cf-csv">CSV File (Screaming Frog + GA4 + GSC export)</label>
+            <div class="ca-file-drop" id="cf-file-drop">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <p>Drop CSV file here or <label for="cf-csv" class="ca-browse-link">browse</label></p>
+              <p class="ca-file-name" id="cf-file-name">No file selected</p>
+            </div>
+            <input type="file" id="cf-csv" accept=".csv" style="display:none;" required>
+            <span class="form-hint">Required columns: URL, Days Since Published, Days Since Last Modified, Days Since Last Crawled, Backlinks, Clicks, Impressions</span>
+          </div>
+          <button type="submit" class="btn-submit">Analyze Content Freshness</button>
+        </form>
+
+        <div id="cf-progress" class="audit-progress" style="display:none;">
+          <div class="progress-text">Analyzing content freshness...</div>
+          <div class="progress-bar-track">
+            <div class="progress-bar-fill cf-progress-anim"></div>
+          </div>
+        </div>
+
+        <div id="results-content-freshness" class="results-area"></div>
+      </div>
+
+      <!-- Site Audit Panel -->
+      <div class="tool-panel" id="panel-site-audit">
+        <h2>Site Audit</h2>
+        <p class="tool-desc">Crawl your website via sitemap and audit every page for technical SEO issues. Detects title/meta/H1 problems, broken links, redirect chains, thin content, canonical errors, robots.txt blocks, and more.</p>
+
+        <form id="form-site-audit" class="checker-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="sa-website-url">Website URL</label>
+              <input type="url" id="sa-website-url" placeholder="https://example.com" required>
+            </div>
+            <div class="form-group">
+              <label for="sa-sitemap-url">Sitemap URL</label>
+              <input type="url" id="sa-sitemap-url" placeholder="https://example.com/sitemap.xml" required>
+            </div>
+          </div>
+          <fieldset class="form-fieldset">
+            <legend>Crawl Settings</legend>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="sa-limit">URL Limit</label>
+                <input type="number" id="sa-limit" value="500" min="1" max="2000">
+                <span class="form-hint">Max URLs to crawl from sitemap (1–2000)</span>
+              </div>
+              <div class="form-group">
+                <label for="sa-thin-threshold">Thin Content Threshold (words)</label>
+                <input type="number" id="sa-thin-threshold" value="300" min="50" max="2000">
+                <span class="form-hint">Pages below this word count are flagged as thin</span>
+              </div>
+            </div>
+          </fieldset>
+          <button type="submit" class="btn-submit">Run Site Audit</button>
+        </form>
+
+        <div id="sa-progress" class="audit-progress" style="display:none;">
+          <div class="progress-text">Crawling pages... <span id="sa-progress-status"></span></div>
+          <div class="progress-bar-track">
+            <div class="progress-bar-fill sa-progress-anim"></div>
+          </div>
+        </div>
+
+        <div id="results-site-audit" class="results-area"></div>
+      </div>
+      <!-- SF Site Audit Panel (Screaming Frog powered) -->
+      <div class="tool-panel" id="panel-sf-site-audit">
+        <h2>SF Site Audit</h2>
+        <p class="tool-desc">Crawl your website using Screaming Frog SEO Spider and detect 20 technical SEO issues. Generates Notion tasks and Slack reports from the findings.</p>
+
+        <form id="form-sf-site-audit" class="checker-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="sf-website-url">Website URL</label>
+              <input type="url" id="sf-website-url" placeholder="https://example.com" required>
+            </div>
+            <div class="form-group">
+              <label for="sf-sitemap-url">Sitemap URL <span class="ig-optional">(optional)</span></label>
+              <input type="url" id="sf-sitemap-url" placeholder="https://example.com/sitemap.xml">
+            </div>
+          </div>
+          <button type="submit" class="btn-submit">Run SF Audit</button>
+        </form>
+
+        <div id="sf-progress" class="audit-progress" style="display:none;">
+          <div class="progress-text">Crawling with Screaming Frog… this may take several minutes</div>
+          <div class="progress-bar-track">
+            <div class="progress-bar-fill sf-progress-anim"></div>
+          </div>
+        </div>
+
+        <!-- Results area -->
+        <div id="sf-results-area" style="display:none;">
+
+          <!-- Summary stats -->
+          <div class="sf-stats-row" id="sf-stats-row"></div>
+
+          <!-- Issues list -->
+          <div class="sf-issues-header">
+            <h3>Issues Found</h3>
+            <div class="sf-actions-bar">
+              <span id="sf-selected-count" class="sf-selected-badge" style="display:none;"></span>
+              <button class="btn-secondary" id="sf-btn-notion" style="display:none;">Create Notion Tasks</button>
+              <button class="btn-secondary" id="sf-btn-slack" style="display:none;">Send Slack Report</button>
+            </div>
+          </div>
+          <div id="sf-issues-list"></div>
+
+          <!-- Notion Modal -->
+          <div class="sf-modal-overlay" id="sf-notion-modal" style="display:none;">
+            <div class="sf-modal">
+              <h3>Create Notion Tasks</h3>
+              <div class="form-group">
+                <label>Assignee <span class="ig-optional">(optional)</span></label>
+                <input type="text" id="sf-notion-assignee" placeholder="e.g. John Smith">
+              </div>
+              <div class="form-group">
+                <label>Due Date <span class="ig-optional">(optional)</span></label>
+                <input type="date" id="sf-notion-due">
+              </div>
+              <div class="sf-modal-actions">
+                <button class="btn-secondary" id="sf-notion-cancel">Cancel</button>
+                <button class="btn-submit"    id="sf-notion-submit">Create Tasks</button>
+              </div>
+              <div id="sf-notion-status" class="sf-modal-status"></div>
+            </div>
+          </div>
+
+          <!-- Slack Modal -->
+          <div class="sf-modal-overlay" id="sf-slack-modal" style="display:none;">
+            <div class="sf-modal">
+              <h3>Send Slack Report</h3>
+              <div class="form-group">
+                <label>Channel / User</label>
+                <select id="sf-slack-destination">
+                  <option value="">Loading…</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Format</label>
+                <select id="sf-slack-format">
+                  <option value="summary">Summary</option>
+                  <option value="detailed">Detailed</option>
+                </select>
+              </div>
+              <div class="sf-modal-actions">
+                <button class="btn-secondary" id="sf-slack-cancel">Cancel</button>
+                <button class="btn-submit"    id="sf-slack-submit">Send Report</button>
+              </div>
+              <div id="sf-slack-status" class="sf-modal-status"></div>
+            </div>
+          </div>
+
+          <!-- ── Enrichment Section ────────────────────────────────────── -->
+          <div class="sf-enrich-section" id="sf-enrich-section" style="display:none;">
+            <div class="sf-enrich-header">
+              <h3>🔗 Enrich with GSC · GA4 · Ahrefs</h3>
+              <span class="sf-enrich-props-status" id="sf-enrich-props-status"></span>
+            </div>
+
+            <!-- Property selectors auto-load from service account -->
+            <div id="sf-enrich-props" style="display:none;">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="sf-enrich-gsc-site">Search Console Site</label>
+                  <select id="sf-enrich-gsc-site">
+                    <option value="">Select site…</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="sf-enrich-ga4-prop">GA4 Property</label>
+                  <select id="sf-enrich-ga4-prop">
+                    <option value="">Select property…</option>
+                  </select>
+                </div>
+              </div>
+              <div class="sf-enrich-ahrefs-badge" id="sf-enrich-ahrefs-badge" style="display:none;">
+                ✓ Ahrefs backlink data loaded
+              </div>
+              <button class="btn-submit" id="sf-enrich-fetch-btn">Fetch Enrichment Data</button>
+            </div>
+
+            <div class="sf-enrich-progress" id="sf-enrich-progress" style="display:none;">
+              <div class="progress-bar-track" style="margin-top:6px;">
+                <div class="progress-bar-fill sf-progress-anim"></div>
+              </div>
+              <span id="sf-enrich-msg" style="font-size:13px;color:#666;display:block;margin-top:6px;">
+                ⏳ Fetching GSC + GA4 data for crawled URLs…
+              </span>
+            </div>
+
+            <div id="sf-enrich-table-wrap"></div>
+          </div><!-- /sf-enrich-section -->
+
+        </div><!-- /sf-results-area -->
+
+        <div id="results-sf-site-audit" class="results-area"></div>
+      </div>
+
+      <!-- Google Ads Audit Panel -->
+      <div class="tool-panel" id="panel-google-ads-audit">
+        <h2>Google Ads Audit</h2>
+        <p class="tool-desc">Connect your Google Ads account and describe your business. Our AI audits campaigns, keywords, wasted spend, and negative gaps — delivering a scorecard with specific actions.</p>
+
+        <!-- Auth banner -->
+        <div id="gads-auth-banner" class="gads-auth-banner" style="display:none;">
+          <span class="gads-auth-warn">⚠ Not authenticated.</span>
+          <a href="/api/google-ads/auth" target="_blank" class="gads-auth-link">Connect Google Ads →</a>
+        </div>
+
+        <!-- Onboarding form -->
+        <div id="gads-onboarding">
+
+          <!-- Account selector -->
+          <div class="form-group">
+            <label for="gads-account">Google Ads Account</label>
+            <div class="gads-account-row">
+              <select id="gads-account" required>
+                <option value="">— Load accounts first —</option>
+              </select>
+              <button type="button" class="btn-secondary" id="gads-btn-load-accounts">Load Accounts</button>
+            </div>
+            <div class="gads-account-status" id="gads-account-status"></div>
+          </div>
+
+          <hr class="gads-section-divider">
+
+          <!-- Business context form -->
+          <form id="form-google-ads-audit" class="checker-form">
+            <div class="gads-form-heading">
+              <h3>Tell us about your business</h3>
+              <p>Just the essentials — takes about a minute.</p>
+            </div>
+
+            <!-- Description -->
+            <div class="form-group">
+              <label for="gads-description">About your business <span class="gads-required">*</span>
+                <span class="gads-tooltip" title="Used to detect mismatches between what you sell and what your ads target — including missing keyword themes, wrong geographic targeting, and irrelevant traffic.">?</span>
+              </label>
+              <p class="form-hint">Paste your Google Business Profile description, or describe your business in your own words.</p>
+              <textarea id="gads-description" rows="5" maxlength="2000"
+                placeholder="Example: Olympic Behavioral Health in Lantana, Florida provides comprehensive addiction and mental health treatment. We offer evidence-based care for substance use disorders, dual diagnosis, anxiety, depression, PTSD, and trauma. Our programs include PHP, IOP, and individualized treatment planning."></textarea>
+              <div class="gads-field-footer">
+                <span class="gads-field-error" id="gads-desc-error"></span>
+                <span class="gads-char-counter" id="gads-desc-counter">0 / 2000</span>
+              </div>
+            </div>
+
+            <!-- Industry -->
+            <div class="form-group">
+              <label for="gads-industry">Industry <span class="gads-required">*</span>
+                <span class="gads-tooltip" title="Drives the benchmark ranges in your report. A 'good' CPC for ecommerce is very different from a 'good' CPC for legal services.">?</span>
+              </label>
+              <div class="gads-industry-banner" id="gads-industry-banner" style="display:none;"></div>
+              <select id="gads-industry">
+                <option value="">— Select industry —</option>
+                <option>Healthcare — Addiction Treatment</option>
+                <option>Healthcare — Mental Health</option>
+                <option>Healthcare — Medical / Dental</option>
+                <option>Legal Services</option>
+                <option>Home Services</option>
+                <option>Local Services</option>
+                <option>Ecommerce — Physical Goods</option>
+                <option>Ecommerce — Digital Goods / Software</option>
+                <option>B2B SaaS</option>
+                <option>Education — Higher Ed / Universities</option>
+                <option>Education — Online Courses / Training</option>
+                <option>Financial Services</option>
+                <option>Insurance</option>
+                <option>Real Estate</option>
+                <option>Automotive</option>
+                <option>Travel &amp; Hospitality</option>
+                <option>Professional Services</option>
+                <option>Nonprofit</option>
+                <option>Other</option>
+              </select>
+              <span class="gads-field-error" id="gads-industry-error"></span>
+            </div>
+
+            <!-- Optional divider -->
+            <div class="gads-optional-divider"><span>Optional, but recommended</span></div>
+
+            <!-- Exclusions -->
+            <div class="form-group">
+              <label for="gads-exclusions">Anything you DON'T offer? <span class="gads-recommended-badge">💡 Recommended</span>
+                <span class="gads-tooltip" title="Generates specific negative keyword recommendations and flags wasted spend on irrelevant searches.">?</span>
+              </label>
+              <p class="form-hint">Help us identify wasted ad spend by listing services or customer types that aren't a fit.</p>
+              <textarea id="gads-exclusions" rows="3" maxlength="500"
+                placeholder="Examples:&#10;• We don't offer detox — only PHP and IOP&#10;• We don't treat patients under 18&#10;• We don't accept Medicaid"></textarea>
+            </div>
+
+            <!-- Budget -->
+            <div class="form-group">
+              <label for="gads-budget">Monthly ad budget <span class="ig-optional">(optional)</span>
+                <span class="gads-tooltip" title="Turns 'underspending' into a concrete number. Without it, we can only show percentages.">?</span>
+              </label>
+              <p class="form-hint">Approximate is fine. Helps evaluate whether the account is scaled appropriately.</p>
+              <div class="gads-budget-row">
+                <span class="gads-currency-prefix">$</span>
+                <input type="number" id="gads-budget" placeholder="5000" min="0" max="1000000">
+                <span class="gads-per-month">/month</span>
+              </div>
+              <span class="gads-field-error" id="gads-budget-error"></span>
+            </div>
+
+            <button type="submit" class="btn-submit" id="gads-btn-audit">Generate audit →</button>
+          </form>
+        </div>
+
+        <!-- Confirmation step -->
+        <div id="gads-step-confirm" style="display:none;">
+          <div class="gads-confirm-card" id="gads-confirm-card"></div>
+          <div class="gads-confirm-actions">
+            <button class="btn-secondary" id="gads-btn-edit-details">Edit details</button>
+            <button class="btn-submit" id="gads-btn-generate">Looks good — Generate ✓</button>
+          </div>
+        </div>
+
+        <!-- Progress -->
+        <div id="gads-progress" class="audit-progress" style="display:none;">
+          <div class="progress-text" id="gads-progress-text">Fetching account data…</div>
+          <div class="progress-bar-track">
+            <div class="progress-bar-fill gads-progress-anim"></div>
+          </div>
+        </div>
+
+        <!-- Report -->
+        <div id="gads-results" style="display:none;">
+          <div id="gads-report-header"></div>
+          <div id="gads-verdict-block"></div>
+          <div id="gads-health-snapshot" class="gads-health-section"></div>
+          <div id="gads-priorities-section" class="gads-priorities-section"></div>
+          <div id="gads-detailed-sections" class="gads-detailed-sections"></div>
+
+          <!-- Chat -->
+          <div class="gads-chat-wrap" id="gads-chat-wrap">
+            <div class="gads-chat-header">
+              <span class="gads-chat-icon">💬</span>
+              <div>
+                <div class="gads-chat-title">Ask about this audit</div>
+                <div class="gads-chat-subtitle">Powered by Claude AI · answers use your actual account data</div>
+              </div>
+            </div>
+
+            <div class="gads-chat-chips" id="gads-chat-chips">
+              <button class="gads-chip" data-q="What are the top 5 keywords by spend?">Top keywords by spend</button>
+              <button class="gads-chip" data-q="Which keywords have spend but zero conversions?">Zero-conversion keywords</button>
+              <button class="gads-chip" data-q="What are all the negative keywords?">Negative keywords</button>
+              <button class="gads-chip" data-q="Which cities have the most clicks and what is the CPA per city?">City performance</button>
+              <button class="gads-chip" data-q="Which days of the week have the worst performance?">Worst days</button>
+              <button class="gads-chip" data-q="What search terms are irrelevant and should be added as negatives?">Irrelevant search terms</button>
+            </div>
+
+            <div class="gads-chat-messages" id="gads-chat-messages"></div>
+
+            <form class="gads-chat-form" id="gads-chat-form">
+              <input type="text" class="gads-chat-input" id="gads-chat-input"
+                placeholder="Ask anything about this account…" autocomplete="off">
+              <button type="submit" class="gads-chat-send" id="gads-chat-send">Send</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
